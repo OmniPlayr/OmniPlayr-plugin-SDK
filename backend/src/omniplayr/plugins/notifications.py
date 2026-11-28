@@ -36,6 +36,14 @@ def mark_read(notification_id: int, account_id: int) -> bool:
     """Mark one notification as read for an account."""
     raise runtime_unavailable("mark_read")
 
+def mark_all_read(account_id: int) -> list[int]:
+    """Development-time stub for `mark_all_read` from the OmniPlayr backend `notifications` helpers."""
+    raise runtime_unavailable("mark_all_read")
+
+def clear_notifications(account_id: int) -> list[int]:
+    """Development-time stub for `clear_notifications` from the OmniPlayr backend `notifications` helpers."""
+    raise runtime_unavailable("clear_notifications")
+
 def delete_notification(notification_id: int, account_id: int) -> bool:
     """Delete one notification for an account."""
     raise runtime_unavailable("delete_notification")
@@ -43,6 +51,14 @@ def delete_notification(notification_id: int, account_id: int) -> bool:
 async def notify(account_id: int, icon: str, title: str, text: str, action_type: str | None = ..., action_url: str | None = ...) -> dict:
     """Create a notification and push it to active account websockets."""
     raise runtime_unavailable("notify")
+
+async def push_frontend_event(account_id: int, event: str, data: dict | None = ...) -> None:
+    """Push a transient frontend event over the existing account websocket."""
+    raise runtime_unavailable("push_frontend_event")
+
+def push_frontend_event_sync(account_id: int, event: str, data: dict | None = ...) -> None:
+    """Schedule or run transient frontend-event delivery from synchronous code."""
+    raise runtime_unavailable("push_frontend_event_sync")
 
 async def notify_once(account_id: int, notification_key: str, icon: str, title: str, text: str, action_type: str | None = ..., action_url: str | None = ...) -> dict | None:
     """Create a keyed notification only if it has not been sent before."""
@@ -60,4 +76,4 @@ def notify_once_sync(account_id: int, notification_key: str, icon: str, title: s
     """Schedule or run keyed notification delivery from synchronous code."""
     raise runtime_unavailable("notify_once_sync")
 
-__all__ = ['INITIAL_NOTIFICATIONS', 'NotificationManager', 'delete_notification', 'get_notifications', 'get_unread_count', 'mark_read', 'notify', 'notify_once', 'notify_once_sync', 'notify_sync', 'set_main_loop']
+__all__ = ['INITIAL_NOTIFICATIONS', 'NotificationManager', 'clear_notifications', 'delete_notification', 'get_notifications', 'get_unread_count', 'mark_all_read', 'mark_read', 'notify', 'notify_once', 'notify_once_sync', 'notify_sync', 'push_frontend_event', 'push_frontend_event_sync', 'set_main_loop']

@@ -19,10 +19,6 @@ def get_uptime_seconds() -> float:
     """Return backend process uptime in seconds."""
     raise runtime_unavailable("get_uptime_seconds")
 
-def reset_error_counts() -> None:
-    """Reset all diagnostic error counters to zero."""
-    raise runtime_unavailable("reset_error_counts")
-
 def run_diagnostics() -> None:
     """Run one diagnostic pass over system health signals."""
     raise runtime_unavailable("run_diagnostics")
@@ -31,4 +27,4 @@ def start_diagnostics(interval_seconds: int = ...) -> None:
     """Start background diagnostic and event-loop lag monitors."""
     raise runtime_unavailable("start_diagnostics")
 
-__all__ = ['get_error_counts', 'get_uptime_seconds', 'record_error', 'reset_error_counts', 'run_diagnostics', 'start_diagnostics']
+__all__ = ['get_error_counts', 'get_uptime_seconds', 'record_error', 'run_diagnostics', 'start_diagnostics']

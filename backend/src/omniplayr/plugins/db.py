@@ -9,7 +9,7 @@ from ._runtime import runtime_unavailable
 
 ProtectionLevel = Literal['read', 'write']
 
-PROTECTED_TABLES: dict[str, ProtectionLevel] = {'accounts': 'write', 'server': 'read', 'setup_state': 'read', 'access_tokens': 'read', 'account_tokens': 'read', 'notifications': 'write', 'initial_notifications_sent': 'read', 'update_cache': 'read', 'backup_codes': 'read'}
+PROTECTED_TABLES: dict[str, ProtectionLevel] = {'accounts': 'write', 'server': 'read', 'setup_state': 'read', 'access_tokens': 'read', 'account_tokens': 'read', 'notifications': 'write', 'initial_notifications_sent': 'read', 'update_cache': 'read', 'backup_codes': 'read', 'current_playback': 'write', 'plugin_table_ownership': 'read'}
 
 def set_table_protection(table: str, level: ProtectionLevel) -> None:
     """Set the plugin access protection level for a database table."""
@@ -51,8 +51,20 @@ class PluginDB:
         """Return the table grants available to this plugin."""
         raise runtime_unavailable("accessible_tables")
 
+def get_plugin_owned_tables(plugin_key: str) -> list[str]:
+    """Development-time stub for `get_plugin_owned_tables` from the OmniPlayr backend `db` helpers."""
+    raise runtime_unavailable("get_plugin_owned_tables")
+
+def clear_plugin_data(plugin_key: str) -> list[str]:
+    """Development-time stub for `clear_plugin_data` from the OmniPlayr backend `db` helpers."""
+    raise runtime_unavailable("clear_plugin_data")
+
+def delete_plugin_data(plugin_key: str) -> list[str]:
+    """Development-time stub for `delete_plugin_data` from the OmniPlayr backend `db` helpers."""
+    raise runtime_unavailable("delete_plugin_data")
+
 def request_db_access(plugin_key: str, *, own: dict[str, dict[str, str]] | None = ..., read: list[str] | None = ..., readwrite: list[str] | None = ...) -> PluginDB:
     """Request database table grants for a backend plugin."""
     raise runtime_unavailable("request_db_access")
 
-__all__ = ['PROTECTED_TABLES', 'PluginDB', 'ProtectionLevel', 'remove_table_protection', 'request_db_access', 'set_table_protection']
+__all__ = ['PROTECTED_TABLES', 'PluginDB', 'ProtectionLevel', 'clear_plugin_data', 'delete_plugin_data', 'get_plugin_owned_tables', 'remove_table_protection', 'request_db_access', 'set_table_protection']

@@ -47,8 +47,12 @@ def get_backend_plugin_dir(plugin_key: str, plugin_spec: Any = ...) -> Path:
     """Return the filesystem directory for a backend plugin key."""
     raise runtime_unavailable("get_backend_plugin_dir")
 
+def get_backend_plugin_reload_dirs(config_path: Path | str = ...) -> list[Path]:
+    """Return resolved local plugin directories that should trigger a dev reload."""
+    raise runtime_unavailable("get_backend_plugin_reload_dirs")
+
 def load_plugins() -> Any:
     """Load configured backend plugins into the current server process."""
     raise runtime_unavailable("load_plugins")
 
-__all__ = ['PluginBase', 'get_backend_plugin_dir', 'get_plugin', 'get_plugin_router', 'load_plugins', 'register']
+__all__ = ['PluginBase', 'get_backend_plugin_dir', 'get_backend_plugin_reload_dirs', 'get_plugin', 'get_plugin_router', 'load_plugins', 'register']

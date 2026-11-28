@@ -27,8 +27,8 @@ def create_account(name: str, role: str, avatar_b64: str | None) -> Any:
     """Create an account and return the inserted account record."""
     raise runtime_unavailable("create_account")
 
-def update_account(account_id: int, name: str | None, role: str | None, avatar_b64: str | None, nickname: str | None = ..., about: str | None = ..., password: str | None = ..., old_password: str | None = ...) -> Any:
-    """Update account profile fields, role, avatar, or password."""
+def update_account(account_id: int, name: str | None, role: str | None, avatar_b64: str | None, nickname: str | None = ..., about: str | None = ..., password: str | None = ..., old_password: str | None = ..., pin_length: int | None = ...) -> Any:
+    """Update account profile fields, role, avatar, or PIN."""
     raise runtime_unavailable("update_account")
 
 def delete_profile_picture(account_id: int) -> bool:
@@ -40,7 +40,7 @@ def delete_account(account_id: int, force: bool = ...) -> bool:
     raise runtime_unavailable("delete_account")
 
 def verify_account_password(account_id: int, password: str) -> str:
-    """Return the password verification status for an account."""
+    """Verify a legacy password or a configured 4- or 6-digit PIN."""
     raise runtime_unavailable("verify_account_password")
 
 def create_account_token(account_id: int, password_protected: bool = ..., user_agent: str | None = ..., ip_address: str | None = ...) -> Any:
@@ -60,7 +60,7 @@ def create_2fa_setup(account_id: int) -> Any:
     raise runtime_unavailable("create_2fa_setup")
 
 def verify_2fa_code(account_id: int, code: str, allow_enabled_bypass: bool = ..., backup_code: str | None = ...) -> Any:
-    """Verify a two-factor authentication code or backup code for an account."""
+    """Verify a code and enable 2FA on the first successful authenticator check."""
     raise runtime_unavailable("verify_2fa_code")
 
 def delete_2fa(account_id: int, code: str) -> Any:
