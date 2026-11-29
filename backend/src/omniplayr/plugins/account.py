@@ -7,7 +7,7 @@ from ._runtime import runtime_unavailable
 
 """Generated SDK stubs for OmniPlayr backend `account` helpers."""
 
-def list_accounts() -> Any:
+def list_accounts(passkey_host: str | None = ...) -> Any:
     """Return all accounts with password state and masked sensitive fields."""
     raise runtime_unavailable("list_accounts")
 
@@ -43,7 +43,7 @@ def verify_account_password(account_id: int, password: str) -> str:
     """Verify a legacy password or a configured 4- or 6-digit PIN."""
     raise runtime_unavailable("verify_account_password")
 
-def create_account_token(account_id: int, password_protected: bool = ..., user_agent: str | None = ..., ip_address: str | None = ...) -> Any:
+def create_account_token(account_id: int, password_protected: bool = ..., user_agent: str | None = ..., ip_address: str | None = ..., *, require_no_passkeys: bool = ...) -> Any:
     """Create a persistent account token for an account."""
     raise runtime_unavailable("create_account_token")
 
